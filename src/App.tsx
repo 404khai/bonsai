@@ -1,35 +1,25 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import Navbar from './components/Navbar';
+import Hero from './components/Hero';
+import Logos from './components/Logos';
+import WhyWeExist from './components/WhyWeExist';
+import BuiltToScale from './components/BuiltToScale';
+import Companies from './components/Companies';
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+    <div className="min-h-screen bg-background text-gray-900 font-sans selection:bg-gray-200">
+      <div className="max-w-[1400px] mx-auto bg-white border-x border-gray-200 min-h-screen flex flex-col shadow-sm">
+         <Navbar />
+         <main className="flex-grow">
+            <Hero />
+            <Logos />
+            <WhyWeExist />
+            <BuiltToScale />
+            <Companies />
+         </main>
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    </div>
+  );
 }
 
-export default App
+export default App;
